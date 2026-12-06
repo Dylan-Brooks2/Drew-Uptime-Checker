@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import db from "./db.js";
+import { checkAllSites } from "./ping.js";
 
 const app = express();
 app.use(cors());
@@ -16,6 +17,9 @@ app.get("/api/sites", (req, res) => {
 	
 	res.json(sites);
 });
+
+checkAllSites();
+setInterval(checkAllSites, 60000);
 
 app.listen(PORT, () => {
 	console.log(`Server running on http://localhost:${PORT}`);

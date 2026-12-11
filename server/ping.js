@@ -43,5 +43,3 @@ export async function checkAllSites() {
     console.log(`Checked ${sites.length} sites at ${new Date().toLocaleTimeString()}`);
 }
 
-const moodle = db.prepare("SELECT * FROM sites WHERE id = 1").get();
-console.log(await checkSite(moodle));

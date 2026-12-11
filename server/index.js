@@ -47,6 +47,25 @@ app.get("/api/sites/:id/checks", (req, res) => {
 	res.json(checks);
 });
 
+app.post("/api/sites", (req, res) => {
+	const { name, url } = req.body;
+
+	if (!name || !url) {
+		return res.status(400).json({ error: "Name and url are required"});
+	}
+
+	try {
+		const info = db.prepare("INSERT INTO sites (name, url) VALUES (?, ?)").run(name, url);
+		return res.status(201).json({ id: info.lastInsertRowid, name, url });
+	} catch(err) {
+		if (err.code === "SQLITE_CONSTRAINT_UNIQUE") {
+			return res.status(409).json({ error: "Site already exists" });
+		}
+		console.error("Database insert failed:", err);
+		return res.status(500).json({ error: "Could not add site" });
+	}
+});
+
 checkAllSites();
 setInterval(checkAllSites, 60000);
 

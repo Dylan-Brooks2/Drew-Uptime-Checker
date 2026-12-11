@@ -66,6 +66,19 @@ app.post("/api/sites", (req, res) => {
 	}
 });
 
+app.delete("/api/sites/:id", (req, res) => {
+	const siteId = Number(req.params.id);
+
+	db.prepare("DELETE FROM checks WHERE site_id = ?").run(siteId);
+	const info = db.prepare("DELETE FROM sites WHERE id = ?").run(siteId);
+
+	if (info.changes === 0) {
+		return res.status(404).json({ error: "Site not found" });
+	}
+
+	res.status(204).end();
+});
+
 checkAllSites();
 setInterval(checkAllSites, 60000);
 

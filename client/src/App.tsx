@@ -1,15 +1,7 @@
-import { useEffect, useState } from 'react'
-import './App.css'
-
-type Site = {
-  id: number;
-  name: string;
-  url: string;
-  is_up?: number;
-  response_ms?: number | null;
-  status_code?: number | null;
-  checked_at?: string;
-};
+import { useEffect, useState } from 'react';
+import type { Site } from './types';
+import SiteCard from './SiteCard';
+import './App.css';
 
 function App() {
   const [sites, setSites] = useState<Site[]>([]);
@@ -27,14 +19,11 @@ function App() {
     <>
       <h1>Drew Uptime Checker</h1>
 
-      <ul>
+      <div>
         {sites.map(site => (
-          <li key={site.id}> 
-            {site.name}{" "}
-            {site.is_up ? "UP" : "DOWN"}{" "}
-            {site.response_ms ? `${site.response_ms} ms` : null}          </li>
+          <SiteCard key={site.id} site={site}></SiteCard>
         ))}
-      </ul>
+      </div>
     </>
   )
 }

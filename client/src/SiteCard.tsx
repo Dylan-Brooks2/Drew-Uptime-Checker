@@ -16,13 +16,13 @@ export function getColor(check: Check) {
 }
 
 function getTooltip(check: Check) {
-    const time = new Date(check.checked_at);
+    const time = new Date(check.checked_at).toLocaleTimeString();
 
     if (check.is_up === 0) {
         return `${time} · DOWN`;
     }
 
-    return `${time.toLocaleTimeString()} · ${check.status_code} · ${check.response_ms} ms`;
+    return `${time} · ${check.status_code} · ${check.response_ms} ms`;
 }
 
 export default function SiteCard({ site }: { site: Site }) {

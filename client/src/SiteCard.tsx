@@ -14,6 +14,17 @@ export function getColor(check: Check) {
 
     return "up";
 }
+
+function getTooltip(check: Check) {
+    const time = new Date(check.checked_at);
+
+    if (check.is_up === 0) {
+        return `${time} · DOWN`;
+    }
+
+    return `${time.toLocaleTimeString()} · ${check.status_code} · ${check.response_ms} ms`;
+}
+
 export default function SiteCard({ site }: { site: Site }) {
     const [checks, setChecks] = useState<Check[]>([]);
 
@@ -31,7 +42,7 @@ export default function SiteCard({ site }: { site: Site }) {
 
             <div className="cells">
                 {[...checks].reverse().map(check => (
-                    <div key={check.id} className={`cell ${getColor(check)}`}></div>
+                    <div title={getTooltip(check)} key={check.id} className={`cell ${getColor(check)}`}></div>
                 ))}
             </div>
         </div>

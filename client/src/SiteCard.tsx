@@ -25,7 +25,7 @@ function getTooltip(check: Check) {
     return `${time} · ${check.status_code} · ${check.response_ms} ms`;
 }
 
-export default function SiteCard({ site }: { site: Site }) {
+export default function SiteCard({ site, onDelete }: { site: Site; onDelete: (id: number) => void }) {
     const [checks, setChecks] = useState<Check[]>([]);
 
     useEffect(() => {
@@ -49,7 +49,8 @@ export default function SiteCard({ site }: { site: Site }) {
             {site.name}{" "}
             {site.is_up ? "UP" : "DOWN"}{" "}
             {site.response_ms ? `${site.response_ms} ms` : null}{" "}
-            {uptime ? `${uptime}% uptime` : null}
+            {uptime ? `${uptime}% uptime` : null}{" "}
+            <button onClick={() => onDelete(site.id)}>Remove</button>
 
             <div className="cells">
                 {[...checks].reverse().map(check => (

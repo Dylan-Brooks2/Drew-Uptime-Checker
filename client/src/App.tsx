@@ -44,6 +44,15 @@ function App() {
       });
   }
 
+  function handleDelete(id: number) {
+    fetch(`http://localhost:3000/api/sites/${id}`, { method: "DELETE" })
+      .then(res => {
+        if (res.ok) {
+          setSites(sites.filter(site => site.id !== id));
+        }
+      });
+  }
+
   return (
     <>
       <h1>Drew Uptime Checker</h1>
@@ -57,7 +66,7 @@ function App() {
 
       <div>
         {sites.map(site => (
-          <SiteCard key={site.id} site={site}></SiteCard>
+          <SiteCard key={site.id} site={site} onDelete={handleDelete}></SiteCard>
         ))}
       </div>
     </>

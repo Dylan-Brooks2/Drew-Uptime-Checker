@@ -1,6 +1,19 @@
 import { useEffect, useState } from 'react';
 import type { Site, Check } from './types';
 
+const SLOW_MS = 1000;
+
+export function getColor(check: Check) {
+    if (check.is_up === 0) {
+        return "down";
+    } 
+
+    if (check.response_ms !== null && check.response_ms > SLOW_MS) {
+        return "slow";
+    }
+
+    return "up";
+}
 export default function SiteCard({ site }: { site: Site }) {
     const [checks, setChecks] = useState<Check[]>([]);
 
@@ -17,8 +30,8 @@ export default function SiteCard({ site }: { site: Site }) {
             {site.response_ms ? `${site.response_ms} ms` : null}
 
             <div className="cells">
-                {checks.map(check => (
-                    <div key={check.id} className="cell"></div>
+                {[...checks].reverse().map(check => (
+                    <div key={check.id} className={`cell ${getColor(check)}`}></div>
                 ))}
             </div>
         </div>

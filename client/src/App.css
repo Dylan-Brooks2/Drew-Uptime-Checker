@@ -10,3 +10,7 @@
   border-radius: 2px;
   background: #ccc;
 }
+
+.cell.up   { background: #89e9ac; }
+.cell.slow { background: #f3d88a; }
+.cell.down { background: #f48d8d; }

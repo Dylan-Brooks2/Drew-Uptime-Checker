@@ -23,5 +23,7 @@ const insertSite = db.prepare("INSERT OR IGNORE INTO sites (name, url) VALUES (?
 insertSite.run("Moodle", "https://moodle.drew.edu/");
 insertSite.run("Treehouse", "https://www.drew.edu/home/");
 insertSite.run("Google Classroom", "https://www.classroom.google.com");
+insertSite.run("Health Portal", "http://drew.studenthealthportal.com/");
+insertSite.run("Handshake", "https://joinhandshake.com");
 
 export default db;

@@ -27,7 +27,7 @@ function App() {
     }
 
     load();
-    const id = setInterval(load, 60000);
+    const id = setInterval(load, 30000);
 
     return () => clearInterval(id);
   }, []);
@@ -73,7 +73,7 @@ function App() {
         />
         <div>
           <h1>Drew Uptime Checker</h1>
-          <p className="subtitle">Live status of Drew University websites, checked every 60 seconds</p>
+          <p className="subtitle">Live status of Drew University websites, checked every 30 seconds</p>
         </div>
       </header>
 

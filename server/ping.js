@@ -36,9 +36,9 @@ export async function checkSite(site) {
 export async function checkAllSites() {
     const sites = db.prepare("SELECT * FROM sites").all();
 
-    for (const site of sites) {
-        await checkSite(site);
-    }
+    // Check every site at the same time instead of one by one,
+    // so a full round takes at most ~10s (the timeout) no matter how many sites there are.
+    await Promise.all(sites.map(site => checkSite(site)));
 
     console.log(`Checked ${sites.length} sites at ${new Date().toLocaleTimeString()}`);
 }

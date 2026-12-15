@@ -80,7 +80,7 @@ app.delete("/api/sites/:id", (req, res) => {
 });
 
 checkAllSites();
-setInterval(checkAllSites, 60000);
+setInterval(checkAllSites, 30000);
 
 app.listen(PORT, () => {
 	console.log(`Server running on http://localhost:${PORT}`);

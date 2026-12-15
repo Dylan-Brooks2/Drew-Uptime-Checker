@@ -63,6 +63,9 @@ function App() {
       });
   }
 
+  // Sites whose latest check failed. "=== 0" so brand-new sites with no checks yet don't count.
+  const downSites = sites.filter(site => site.is_up === 0);
+
   return (
     <>
       <header className="header">
@@ -90,11 +93,22 @@ function App() {
       ) : loadError ? (
         <p className="error">{loadError}</p>
       ) : (
-        <div className="sites">
-          {sites.map(site => (
-            <SiteCard key={site.id} site={site} onDelete={handleDelete} />
-          ))}
-        </div>
+        <>
+          {downSites.length > 0 ? (
+            <div className="banner banner-down">
+              ⚠ {downSites.length} {downSites.length === 1 ? "site is" : "sites are"} down right now:{" "}
+              <strong>{downSites.map(site => site.name).join(", ")}</strong>
+            </div>
+          ) : sites.length > 0 ? (
+            <div className="banner banner-ok">✓ All systems operational</div>
+          ) : null}
+
+          <div className="sites">
+            {sites.map(site => (
+              <SiteCard key={site.id} site={site} onDelete={handleDelete} />
+            ))}
+          </div>
+        </>
       )}
     </>
   )

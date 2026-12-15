@@ -3,7 +3,7 @@ import type { Site, Check } from './types';
 
 const SLOW_MS = 1000;
 
-export function getColor(check: Check) {
+function getColor(check: Check) {
     if (check.is_up === 0) {
         return "down";
     } 
@@ -29,9 +29,16 @@ export default function SiteCard({ site }: { site: Site }) {
     const [checks, setChecks] = useState<Check[]>([]);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/api/sites/${site.id}/checks`)
-            .then(res => res.json())
-            .then(data => setChecks(data));
+        function load() {
+            fetch(`http://localhost:3000/api/sites/${site.id}/checks`)
+                .then(res => res.json())
+                .then(data => setChecks(data));
+        }
+
+        load();
+        const id = setInterval(load, 60000);
+
+        return () => clearInterval(id);
     }, [site.id]);
 
     const upCount = checks.filter(check => check.is_up === 1).length;

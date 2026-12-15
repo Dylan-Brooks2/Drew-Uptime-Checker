@@ -7,12 +7,16 @@ function App() {
   const [sites, setSites] = useState<Site[]>([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/api/status")
-      .then(res => res.json())
-      .then(data => {
-        console.log(data);
-        setSites(data);
-  });
+    function load() {
+      fetch("http://localhost:3000/api/status")
+        .then(res => res.json())
+        .then(data => setSites(data));
+    }
+
+    load();
+    const id = setInterval(load, 60000);
+
+    return () => clearInterval(id);
   }, []);
 
   return (

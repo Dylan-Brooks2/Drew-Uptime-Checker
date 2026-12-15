@@ -1,20 +1,249 @@
+/* ---------- Header ---------- */
+
+/* Sticky: stays pinned to the top while the cards scroll underneath */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -20px 24px;
+  padding: 20px;
+  background: rgba(207, 230, 247, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(127, 169, 204, 0.35);
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+}
+
+.header h1 {
+  font-size: 30px;
+  color: #0f2a44;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #4a5d70;
+}
+
+/* ---------- Add-site form ---------- */
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.add-form input {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid #b9cfe0;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.add-form input:focus {
+  outline: 2px solid #2f6fa8;
+  outline-offset: 1px;
+}
+
+.add-form button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1f4e79;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  background: #163a5b;
+}
+
+/* ---------- Messages ---------- */
+
+.error {
+  color: #b42318;
+  margin-bottom: 12px;
+}
+
+.status-message {
+  color: #4a5d70;
+}
+
+/* ---------- Site cards ---------- */
+
+/* Responsive grid: as many 340px+ columns as fit the screen.
+   Wide screen → cards side by side; narrow screen → one vertical column. */
+.sites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 420px) {
+  .sites {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: #e3f5e6;
+  border: 1px solid #bfe3c6;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Hover: lift the card a little and give it a stronger shadow */
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #9fd4ab;
+  box-shadow: 0 10px 24px rgba(31, 78, 121, 0.16);
+}
+
+/* Fade text colors smoothly on hover */
+.site-name,
+.site-url,
+.card-meta,
+.card-footer {
+  transition: color 0.2s;
+}
+
+/* Hover: lighten the card's text */
+.card:hover .site-name   { color: #3f7a57; }
+.card:hover .site-url    { color: #6f9a80; }
+.card:hover .card-meta   { color: #6f8a78; }
+.card:hover .card-footer { color: #86a08e; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.site-name {
+  font-size: 20px;
+  color: #163a2a;
+}
+
+.site-url {
+  font-size: 13px;
+  color: #3d6b52;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.site-url:hover {
+  text-decoration: underline;
+}
+
+/* UP / DOWN / PENDING pill in the top-right corner */
+.badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.badge.up      { background: #16a34a; }
+.badge.down    { background: #dc2626; }
+.badge.pending { background: #94a3b8; }
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #3d5a48;
+}
+
+/* ---------- Status cells ---------- */
+
+/* Cells stay on one line: up to 12px wide, shrinking on narrow cards */
 .cells {
   display: flex;
   gap: 3px;
-  margin: 6px 0 16px;
+  margin: 14px 0 12px;
 }
 
 .cell {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: #ccc;
+  flex: 0 1 12px;
+  min-width: 3px;
+  height: 22px;
+  border-radius: 3px;
+  background: #cbd5e1;
+  /* thin outline so the cells stand out on the green card */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
-.error {
-  color: #dc2626;
-}
-
-.cell.up  { background: #89e9ac; }
+.cell.up   { background: #89e9ac; }
 .cell.slow { background: #f3d88a; }
 .cell.down { background: #f48d8d; }
+
+/* ---------- Scroll reveal ----------
+   Cards fade and slide up as they scroll into view.
+   Uses the "translate" property so it doesn't fight the hover "transform".
+   Browsers without scroll-driven animations just show the cards normally. */
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      animation: card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* ---------- Card footer ---------- */
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #5b7a66;
+}
+
+.remove {
+  padding: 4px 10px;
+  border: 1px solid #9cc9a7;
+  border-radius: 6px;
+  background: transparent;
+  color: #3d5a48;
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove:hover {
+  border-color: #f5a3a3;
+  background: #fee2e2;
+  color: #b42318;
+}

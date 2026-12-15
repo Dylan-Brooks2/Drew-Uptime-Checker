@@ -44,18 +44,33 @@ export default function SiteCard({ site, onDelete }: { site: Site; onDelete: (id
     const upCount = checks.filter(check => check.is_up === 1).length;
     const uptime = checks.length > 0 ? (upCount / checks.length * 100).toFixed(1) : null;
 
+    // No checks yet (just added) → PENDING instead of a misleading DOWN
+    const status = site.is_up === undefined ? "pending" : site.is_up ? "up" : "down";
+
     return (
-        <div>
-            {site.name}{" "}
-            {site.is_up ? "UP" : "DOWN"}{" "}
-            {site.response_ms ? `${site.response_ms} ms` : null}{" "}
-            {uptime ? `${uptime}% uptime` : null}{" "}
-            <button onClick={() => onDelete(site.id)}>Remove</button>
+        <div className="card">
+            <div className="card-header">
+                <div>
+                    <h2 className="site-name">{site.name}</h2>
+                    <a className="site-url" href={site.url} target="_blank" rel="noreferrer">{site.url}</a>
+                </div>
+                <span className={`badge ${status}`}>{status.toUpperCase()}</span>
+            </div>
+
+            <div className="card-meta">
+                {site.response_ms ? <span>{site.response_ms} ms</span> : null}
+                {uptime ? <span>{uptime}% uptime</span> : null}
+            </div>
 
             <div className="cells">
                 {[...checks].reverse().map(check => (
                     <div title={getTooltip(check)} key={check.id} className={`cell ${getColor(check)}`}></div>
                 ))}
+            </div>
+
+            <div className="card-footer">
+                <span>Last {checks.length} checks · newest on the right</span>
+                <button className="remove" onClick={() => onDelete(site.id)}>Remove</button>
             </div>
         </div>
     );

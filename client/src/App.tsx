@@ -65,21 +65,32 @@ function App() {
 
   return (
     <>
-      <h1>Drew Uptime Checker</h1>
-      <form onSubmit={handleSubmit}>
+      <header className="header">
+        <img
+          className="logo"
+          src="https://cdn.freebiesupply.com/logos/large/2x/drew-rangers-2-logo-svg-vector.svg"
+          alt="Drew University logo"
+        />
+        <div>
+          <h1>Drew Uptime Checker</h1>
+          <p className="subtitle">Live status of Drew University websites, checked every 60 seconds</p>
+        </div>
+      </header>
+
+      <form className="add-form" onSubmit={handleSubmit}>
         <input type="text" placeholder="Site name" value={name} onChange={e => setName(e.target.value)} required />
-        <input type="text" placeholder="Site URL" value={url} onChange={e => setUrl(e.target.value)} required />
+        <input type="text" placeholder="https://sitename.com" value={url} onChange={e => setUrl(e.target.value)} required />
         <button type="submit">Add</button>
       </form>
 
       {error ? <p className="error">{error}</p> : null}
 
       {loading ? (
-        <p>Loading sites...</p>
+        <p className="status-message">Loading sites...</p>
       ) : loadError ? (
         <p className="error">{loadError}</p>
       ) : (
-        <div>
+        <div className="sites">
           {sites.map(site => (
             <SiteCard key={site.id} site={site} onDelete={handleDelete} />
           ))}

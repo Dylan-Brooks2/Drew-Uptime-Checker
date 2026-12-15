@@ -8,12 +8,22 @@ function App() {
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     function load() {
       fetch("http://localhost:3000/api/status")
         .then(res => res.json())
-        .then(data => setSites(data));
+        .then(data => {
+          setSites(data);
+          setLoading(false);
+          setLoadError("");
+        })
+        .catch(() => {
+          setLoading(false);
+          setLoadError("Can't reach the server. Is the backend running?");
+        });
     }
 
     load();
@@ -64,11 +74,17 @@ function App() {
 
       {error ? <p className="error">{error}</p> : null}
 
-      <div>
-        {sites.map(site => (
-          <SiteCard key={site.id} site={site} onDelete={handleDelete}></SiteCard>
-        ))}
-      </div>
+      {loading ? (
+        <p>Loading sites...</p>
+      ) : loadError ? (
+        <p className="error">{loadError}</p>
+      ) : (
+        <div>
+          {sites.map(site => (
+            <SiteCard key={site.id} site={site} onDelete={handleDelete} />
+          ))}
+        </div>
+      )}
     </>
   )
 }

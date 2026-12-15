@@ -34,11 +34,15 @@ export default function SiteCard({ site }: { site: Site }) {
             .then(data => setChecks(data));
     }, [site.id]);
 
+    const upCount = checks.filter(check => check.is_up === 1).length;
+    const uptime = checks.length > 0 ? (upCount / checks.length * 100).toFixed(1) : null;
+
     return (
         <div>
             {site.name}{" "}
             {site.is_up ? "UP" : "DOWN"}{" "}
-            {site.response_ms ? `${site.response_ms} ms` : null}
+            {site.response_ms ? `${site.response_ms} ms` : null}{" "}
+            {uptime ? `${uptime}% uptime` : null}
 
             <div className="cells">
                 {[...checks].reverse().map(check => (

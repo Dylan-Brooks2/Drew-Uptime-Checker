@@ -1,9 +1,40 @@
-/* Page-wide basics: font, cloudy light-blue background, centered column */
+/* Page-wide basics: color palette, fonts, cloudy sky background */
 
+/* ---------- Palette ----------
+   Every color in the app comes from these variables, so the whole
+   theme can be tweaked from one place. Neutrals are tinted blue
+   (not plain gray) so they match the sky background. */
 :root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Brand / neutrals */
+  --navy: #0f2a44;
+  --navy-2: #1f4e79;
+  --sky: #d6e9f8;
+  --sky-deep: #b7d4ec;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --border: rgba(31, 78, 121, 0.12);
+  --text: #1b2b3c;
+  --muted: #5d7186;
+  --shadow: rgba(31, 78, 121, 0.10);
+
+  /* Status colors: each has a strong shade (cells, badges, stripes)
+     and a soft tint (backgrounds) */
+  --ok: #22a85a;
+  --ok-soft: #e4f6eb;
+  --warn: #e0a800;
+  --warn-soft: #fdf4d9;
+  --bad: #e5484d;
+  --bad-soft: #fdeaea;
+  --idle: #a3b3c4;
+
+  /* Fonts (loaded in index.html); system fonts are the fallback */
+  --font-body: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+
+  font-family: var(--font-body);
   line-height: 1.5;
-  color: #1f2a37;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -13,7 +44,7 @@
 /* Smooth scrolling, and a slim blue scrollbar that matches the page */
 html {
   scroll-behavior: smooth;
-  scrollbar-color: #7fa9cc transparent; /* Firefox */
+  scrollbar-color: #8fb3d3 transparent; /* Firefox */
   scrollbar-width: thin;
 }
 
@@ -26,32 +57,29 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7fa9cc;
+  background: #8fb3d3;
   border-radius: 999px;
-  border: 2px solid #cfe6f7;
+  border: 2px solid var(--sky);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4f84b0;
+  background: var(--navy-2);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  /* A few soft white "clouds" layered over a light sky blue */
+  /* Soft white "clouds" layered over a sky that gets a bit deeper toward the bottom */
   background:
     radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.9) 0, transparent 40%),
-    radial-gradient(ellipse at 85% 30%, rgba(255, 255, 255, 0.7) 0, transparent 35%),
-    radial-gradient(ellipse at 35% 85%, rgba(255, 255, 255, 0.6) 0, transparent 45%),
-    #cfe6f7;
+    radial-gradient(ellipse at 85% 30%, rgba(255, 255, 255, 0.65) 0, transparent 35%),
+    radial-gradient(ellipse at 35% 90%, rgba(255, 255, 255, 0.55) 0, transparent 45%),
+    linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 100%);
   background-attachment: fixed;
 }
 
-#root {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px 60px;
-}
+/* #root spans the whole width so the header background can too.
+   The 1200px centered column now lives on .container / .header-inner (App.css). */
 
 h1,
 h2,

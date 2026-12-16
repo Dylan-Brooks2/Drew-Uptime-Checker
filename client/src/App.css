@@ -1,3 +1,22 @@
+/* All colors and fonts come from the variables defined in index.css (:root) */
+
+/* ---------- Page layout ---------- */
+
+/* The centered 1200px column. The header sits outside it so its
+   background can stretch across the whole screen. */
+.container,
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.container {
+  padding-top: 28px;
+  padding-bottom: 60px;
+}
+
 /* ---------- Header ---------- */
 
 /* Sticky: stays pinned to the top while the cards scroll underneath */
@@ -5,29 +24,36 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 18px var(--shadow);
+}
+
+.header-inner {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 0 -20px 24px;
-  padding: 20px;
-  background: rgba(207, 230, 247, 0.75);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(127, 169, 204, 0.35);
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
 .logo {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
 }
 
 .header h1 {
+  font-family: var(--font-display);
   font-size: 30px;
-  color: #0f2a44;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--navy);
 }
 
 .subtitle {
-  font-size: 15px;
-  color: #4a5d70;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* ---------- Add-site form ---------- */
@@ -37,47 +63,66 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
+  padding: 10px;
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px var(--shadow);
 }
 
 .add-form input {
   flex: 1;
   min-width: 160px;
   padding: 10px 12px;
-  border: 1px solid #b9cfe0;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  color: var(--text);
   font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-form input::placeholder {
+  color: var(--idle);
 }
 
 .add-form input:focus {
-  outline: 2px solid #2f6fa8;
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--navy-2);
+  box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.15);
 }
 
 .add-form button {
-  padding: 10px 18px;
+  padding: 10px 22px;
   border: none;
-  border-radius: 8px;
-  background: #1f4e79;
+  border-radius: 10px;
+  background: var(--navy-2);
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
 }
 
 .add-form button:hover {
-  background: #163a5b;
+  background: var(--navy);
+}
+
+.add-form button:active {
+  transform: scale(0.97);
 }
 
 /* ---------- Messages ---------- */
 
 .error {
-  color: #b42318;
+  color: var(--bad);
+  font-weight: 500;
   margin-bottom: 12px;
 }
 
 .status-message {
-  color: #4a5d70;
+  color: var(--muted);
 }
 
 /* ---------- Status banner (above the cards) ---------- */
@@ -85,20 +130,21 @@
 .banner {
   margin-top: 16px;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid;
   font-size: 15px;
+  font-weight: 500;
 }
 
 .banner-down {
-  background: #fde8e8;
-  border-color: #f5a3a3;
-  color: #8a1c1c;
+  background: var(--bad-soft);
+  border-color: rgba(229, 72, 77, 0.35);
+  color: #9b1c20;
 }
 
 .banner-ok {
-  background: #e3f5e6;
-  border-color: #9fd4ab;
+  background: var(--ok-soft);
+  border-color: rgba(34, 168, 90, 0.3);
   color: #14532d;
 }
 
@@ -113,41 +159,83 @@
   margin-top: 16px;
 }
 
+/* "Needs attention" / "Operational" headings above each group of cards */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* thin line that fills the rest of the row after the text */
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-down {
+  color: #b4232a;
+}
+
+.section-down::after {
+  background: rgba(229, 72, 77, 0.3);
+}
+
 @media (max-width: 420px) {
   .sites {
     grid-template-columns: 1fr;
   }
 }
 
+/* Cards are neutral "frosted glass"; color only shows status.
+   --accent is set per status below and drives the stripe on the left. */
 .card {
-  background: #e3f5e6;
-  border: 1px solid #bfe3c6;
+  --accent: var(--idle);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: 0 4px 14px rgba(31, 78, 121, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  padding: 18px 20px 16px 24px;
+  /* inset shadow = colored stripe down the left edge (follows the rounded corners) */
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    0 4px 14px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s, border-color 0.3s;
+}
+
+.card.up      { --accent: var(--ok); }
+.card.pending { --accent: var(--idle); }
+
+/* Down: whole card takes on a soft red tint and a faint red glow */
+.card.down {
+  --accent: var(--bad);
+  background: rgba(253, 234, 234, 0.85);
+  border-color: rgba(229, 72, 77, 0.35);
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    0 4px 18px rgba(229, 72, 77, 0.18);
 }
 
 /* Hover: lift the card a little and give it a stronger shadow */
 .card:hover {
   transform: translateY(-3px);
-  border-color: #9fd4ab;
-  box-shadow: 0 10px 24px rgba(31, 78, 121, 0.16);
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    0 12px 28px rgba(31, 78, 121, 0.16);
 }
 
-/* Fade text colors smoothly on hover */
-.site-name,
-.site-url,
-.card-meta,
-.card-footer {
-  transition: color 0.2s;
+.card.down:hover {
+  box-shadow:
+    inset 4px 0 0 var(--accent),
+    0 12px 28px rgba(229, 72, 77, 0.25);
 }
-
-/* Hover: lighten the card's text */
-.card:hover .site-name   { color: #3f7a57; }
-.card:hover .site-url    { color: #6f9a80; }
-.card:hover .card-meta   { color: #6f8a78; }
-.card:hover .card-footer { color: #86a08e; }
 
 .card-header {
   display: flex;
@@ -157,42 +245,48 @@
 }
 
 .site-name {
-  font-size: 20px;
-  color: #163a2a;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--navy);
 }
 
 .site-url {
   font-size: 13px;
-  color: #3d6b52;
+  color: var(--muted);
   text-decoration: none;
   word-break: break-all;
+  transition: color 0.2s;
 }
 
 .site-url:hover {
+  color: var(--navy-2);
   text-decoration: underline;
 }
 
-/* UP / DOWN / PENDING pill in the top-right corner */
+/* UP / DOWN / PENDING pill: soft tinted background, colored text */
 .badge {
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #fff;
+  letter-spacing: 0.06em;
 }
 
-.badge.up      { background: #16a34a; }
-.badge.down    { background: #dc2626; }
-.badge.pending { background: #94a3b8; }
+.badge.up      { background: var(--ok-soft);  color: #157a40; }
+.badge.down    { background: #fbd5d6;         color: #b4232a; }
+.badge.pending { background: #e7edf3;         color: var(--muted); }
 
 .card-meta {
   display: flex;
   gap: 16px;
-  margin-top: 6px;
+  margin-top: 8px;
   font-size: 14px;
-  color: #3d5a48;
+  font-weight: 500;
+  color: var(--muted);
+  /* every digit the same width, so numbers don't jiggle when they update */
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Status cells ---------- */
@@ -207,16 +301,20 @@
 .cell {
   flex: 0 1 12px;
   min-width: 3px;
-  height: 22px;
+  height: 24px;
   border-radius: 3px;
-  background: #cbd5e1;
-  /* thin outline so the cells stand out on the green card */
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  background: var(--idle);
+  transition: transform 0.15s;
 }
 
-.cell.up   { background: #89e9ac; }
-.cell.slow { background: #f3d88a; }
-.cell.down { background: #f48d8d; }
+/* Grow a cell slightly when hovered, so it's clear which one the tooltip is for */
+.cell:hover {
+  transform: scaleY(1.2);
+}
+
+.cell.up   { background: var(--ok); }
+.cell.slow { background: var(--warn); }
+.cell.down { background: var(--bad); }
 
 /* ---------- Scroll reveal ----------
    Cards fade and slide up as they scroll into view.
@@ -251,21 +349,22 @@
   justify-content: space-between;
   align-items: center;
   font-size: 12px;
-  color: #5b7a66;
+  color: var(--muted);
 }
 
 .remove {
   padding: 4px 10px;
-  border: 1px solid #9cc9a7;
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: transparent;
-  color: #3d5a48;
+  color: var(--muted);
   font: inherit;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .remove:hover {
-  border-color: #f5a3a3;
-  background: #fee2e2;
-  color: #b42318;
+  border-color: rgba(229, 72, 77, 0.45);
+  background: var(--bad-soft);
+  color: #b4232a;
 }

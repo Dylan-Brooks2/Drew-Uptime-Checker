@@ -48,7 +48,7 @@ export default function SiteCard({ site, onDelete }: { site: Site; onDelete: (id
     const status = site.is_up === undefined ? "pending" : site.is_up ? "up" : "down";
 
     return (
-        <div className="card">
+        <div className={`card ${status}`}>
             <div className="card-header">
                 <div>
                     <h2 className="site-name">{site.name}</h2>

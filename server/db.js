@@ -25,5 +25,9 @@ insertSite.run("Treehouse", "https://www.drew.edu/home/");
 insertSite.run("Google Classroom", "https://www.classroom.google.com");
 insertSite.run("Health Portal", "http://drew.studenthealthportal.com/");
 insertSite.run("Handshake", "https://joinhandshake.com");
+insertSite.run("Test: Delayed Website", "https://httpbin.org/delay/2");
+insertSite.run("Test: Server Error", "https://httpbin.org/status/500");
+insertSite.run("Test: Non-Existent Domain", "https://this-site-does-not-exist-12345.com");
+insertSite.run("Test: No-Response", "https://10.255.255.1");
 
 export default db;
